@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jcfitnss - Planos Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #FF6584;
+            --accent: #f54e06;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #2D3748;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse 3s infinite;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-main {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            color: #718096;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 40px 0;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            gap: 30px;
+            padding: 20px 10px;
+        }
+
+        .plan-card {
+            width: 340px;
+            min-width: 340px;
+            background: white;
+            border-radius: 16px;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 16px 16px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .plan-card:hover::before {
+            opacity: 1;
+        }
+
+        .plan-card.active {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .plan-card.active::before {
+            opacity: 1;
+        }
+
+        .plan-icon {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .plan-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .plan-price {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--dark);
+        }
+
+        .currency {
+            font-size: 1.5rem;
+            vertical-align: super;
+            color: var(--primary);
+        }
+
+        .period {
+            font-size: 1rem;
+            color: #718096;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 20px 0;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            margin-right: 12px;
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .fa-check {
+            color: #48BB78;
+        }
+
+        .fa-times {
+            color: #F56565;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: #a45d06;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 18px 30px;
+            font-size: 1.1rem;
+            max-width: 300px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-section {
+            text-align: center;
+            margin: 50px 0 30px;
+            width: 100%;
+        }
+
+        .whatsapp-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .whatsapp-section p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            color: #718096;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            width: 100%;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        /* Controles de navegação */
+        .carousel-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #CBD5E0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(0.95);
+                opacity: 0.3;
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .plan-card {
+                width: 320px;
+                min-width: 320px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .plan-card {
+                width: 300px;
+                min-width: 300px;
+            }
+            
+            .carousel-track {
+                gap: 25px;
+            }
+            
+            .logo-main {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .plan-card {
+                width: 280px;
+                min-width: 280px;
+                padding: 30px 25px;
+            }
+            
+            .price {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-track {
+                gap: 20px;
+                padding: 15px 10px;
+            }
+            
+            .logo-main {
+                font-size: 2.2rem;
+            }
+            
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .plan-card {
+                width: 260px;
+                min-width: 260px;
+                padding: 25px 20px;
+            }
+            
+            .price {
+                font-size: 2.2rem;
+            }
+            
+            .carousel-track {
+                gap: 15px;
+                padding: 10px 5px;
+            }
+            
+            .carousel-controls {
+                gap: 10px;
+            }
+            
+            .control-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            
+            .logo-main {
+                font-size: 2rem;
+            }
+            
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .plan-card {
+                width: 240px;
+                min-width: 240px;
+            }
+            
+            .plan-title {
+                font-size: 1.4rem;
+            }
+            
+            .plan-features li {
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 14px;
+                font-size: 0.9rem;
+            }
+            
+            .carousel-dots {
+                gap: 8px;
+            }
+            
+            .dot {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .logo-main {
+                font-size: 1.8rem;
+            }
+            
+            .logo-sub {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .plan-card {
+                width: 220px;
+                min-width: 220px;
+            }
+            
+            .plan-icon {
+                font-size: 2.2rem;
+            }
+            
+            .price {
+                font-size: 2rem;
+            }
+            
+            .logo-main {
+                font-size: 1.6rem;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="animate-fadeInUp">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">JC-FITNSS</div>
+                    <div class="logo-sub">PREMIUM</div>
+                </div>
+            </div>
+            <h1>Planos Essenciais</h1>
+            <p class="subtitle">Três planos cuidadosamente elaborados para atender suas necessidades fitness. Escolha o ideal para você.</p>
+        </header>
+
+        <div class="carousel-wrapper">
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Plano Básico -->
+                    <div class="plan-card animate-fadeInUp">
+                        <div class="plan-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h2 class="plan-title">Básico</h2>
+                        <div class="plan-price">
+                            <span class="price"><span class="currency">R$</span>79</span>
+                            <div class="period">por mês</div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Acesso em horário comercial</li>
+                            <li><i class="fas fa-check"></i> Equipamentos de musculação</li>
+                            <li><i class="fas fa-check"></i> Área de cardio completa</li>
+                            <li><i class="fas fa-times"></i> Aulas em grupo</li>
+                            <li><i class="fas fa-times"></i> Área de lutas</li>
+                            <li><i class="fas fa-times"></i> Acompanhamento personalizado</li>
+                        </ul>
+                        <button class="btn select-plan" data-plan="Básico" data-price="79">Selecionar Plano</button>
+                    </div>
+                    
+                    <!-- Plano Premium -->
+                    <div class="plan-card active animate-fadeInUp">
+                        <div class="plan-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h2 class="plan-title">Premium</h2>
+                        <div class="plan-price">
+                            <span class="price"><span class="currency">R$</span>129</span>
+                            <div class="period">por mês</div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Acesso ilimitado 24/7</li>
+                            <li><i class="fas fa-check"></i> Acompanhamento personalizado</li>
+                            <li><i class="fas fa-check"></i> Todas as aulas em grupo</li>
+                            <li><i class="fas fa-check"></i> Área de lutas e crossfit</li>
+                            <li><i class="fas fa-check"></i> Avaliação física mensal</li>
+                            <li><i class="fas fa-check"></i> Acesso à piscina e sauna</li>
+                        </ul>
+                        <button class="btn select-plan" data-plan="Premium" data-price="129">Selecionar Plano</button>
+                    </div>
+                    
+                    <!-- Plano Familiar -->
+                    <div class="plan-card animate-fadeInUp">
+                        <div class="plan-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h2 class="plan-title">Familiar</h2>
+                        <div class="plan-price">
+                            <span class="price"><span class="currency">R$</span>199</span>
+                            <div class="period">por mês</div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Até 4 pessoas da família</li>
+                            <li><i class="fas fa-check"></i> Acesso ilimitado para todos</li>
+                            <li><i class="fas fa-check"></i> Todas as aulas em grupo</li>
+                            <li><i class="fas fa-check"></i> Kids Club para crianças</li>
+                            <li><i class="fas fa-check"></i> 20% off em suplementos</li>
+                            <li><i class="fas fa-check"></i> Acesso a todas as áreas</li>
+                        </ul>
+                        <button class="btn select-plan" data-plan="Familiar" data-price="199">Selecionar Plano</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-controls">
+            <button class="control-btn" id="prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="control-btn" id="next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="carousel-dots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+
+        <div class="whatsapp-section animate-fadeInUp">
+            <h2>Pronto para começar sua transformação?</h2>
+            <p>Fale conosco diretamente pelo WhatsApp e garanta condições especiais!</p>
+            <a href="https://wa.me/5587999276080?text=Olá! Gostaria de informações sobre os planos da academia" class="btn btn-whatsapp" id="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Falar com Consultor
+            </a>
+        </div>
+
+        <footer>
+            <p>JC-FITNSS &copy; 2025 - Transformando vidas através do fitness</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectButtons = document.querySelectorAll('.select-plan');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            const carouselTrack = document.getElementById('carousel-track');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const dots = document.querySelectorAll('.dot');
+            const planCards = document.querySelectorAll('.plan-card');
+            
+            let selectedPlan = "Premium";
+            let selectedPrice = "129";
+            let currentIndex = 1; // Começa com o Premium ativo (índice 1)
+            let cardWidth = planCards[0].offsetWidth + 30; // width + gap
+            let isDragging = false;
+            let startPos = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            
+            // Configurar botões de seleção de plano
+            selectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    selectedPlan = this.getAttribute('data-plan');
+                    selectedPrice = this.getAttribute('data-price');
+                    
+                    // Atualizar mensagem do WhatsApp
+                    updateWhatsAppMessage();
+                    
+                    // Feedback visual
+                    selectButtons.forEach(btn => {
+                        btn.textContent = 'Selecionar Plano';
+                    });
+                    
+                    this.textContent = 'Selecionado ✓';
+                    
+                    // Ativar card selecionado
+                    planCards.forEach(card => {
+                        card.classList.remove('active');
+                    });
+                    
+                    this.closest('.plan-card').classList.add('active');
+                    
+                    // Atualizar índice atual
+                    const cardIndex = Array.from(planCards).indexOf(this.closest('.plan-card'));
+                    currentIndex = cardIndex;
+                    updateCarousel();
+                    updateDots();
+                });
+            });
+            
+            // Inicializar com o plano Premium selecionado
+            const premiumButton = document.querySelector('.plan-card.active .select-plan');
+            premiumButton.textContent = 'Selecionado ✓';
+            
+            // Controles de navegação
+            prevBtn.addEventListener('click', function() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                    updateDots();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentIndex < planCards.length - 1) {
+                    currentIndex++;
+                    updateCarousel();
+                    updateDots();
+                }
+            });
+            
+            // Controles por dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    currentIndex = parseInt(this.getAttribute('data-index'));
+                    updateCarousel();
+                    updateDots();
+                });
+            });
+            
+            // Atualizar carrossel
+            function updateCarousel() {
+                const containerWidth = document.querySelector('.carousel-container').offsetWidth;
+                const trackWidth = carouselTrack.scrollWidth;
+                
+                // Calcular a posição para centralizar o card ativo
+                const targetPosition = -currentIndex * cardWidth + (containerWidth / 2) - (cardWidth / 2);
+                
+                // Limitar a posição para não ultrapassar os limites
+                const maxPosition = 0;
+                const minPosition = containerWidth - trackWidth;
+                
+                let finalPosition = targetPosition;
+                if (finalPosition > maxPosition) finalPosition = maxPosition;
+                if (finalPosition < minPosition) finalPosition = minPosition;
+                
+                // Aplicar transformação
+                carouselTrack.style.transform = `translateX(${finalPosition}px)`;
+                
+                // Atualizar cards ativos
+                planCards.forEach((card, index) => {
+                    if (index === currentIndex) {
+                        card.classList.add('active');
+                        
+                        // Atualizar botão do card ativo
+                        const activeButton = card.querySelector('.select-plan');
+                        activeButton.textContent = 'Selecionado ✓';
+                        
+                        // Atualizar seleção
+                        selectedPlan = activeButton.getAttribute('data-plan');
+                        selectedPrice = activeButton.getAttribute('data-price');
+                        
+                        // Atualizar mensagem do WhatsApp
+                        updateWhatsAppMessage();
+                    } else {
+                        card.classList.remove('active');
+                        
+                        // Resetar botões dos outros cards
+                        const button = card.querySelector('.select-plan');
+                        button.textContent = 'Selecionar Plano';
+                    }
+                });
+            }
+            
+            // Atualizar dots ativos
+            function updateDots() {
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+            }
+            
+            // Atualizar mensagem do WhatsApp
+            function updateWhatsAppMessage() {
+                const message = `Olá! Gostaria de contratar o Plano ${selectedPlan} no valor de R$ ${selectedPrice}/mês. Poderia me ajudar?`;
+                whatsappBtn.href = `https://wa.me/5587999276080?text=${encodeURIComponent(message)}`;
+            }
+            
+            // Funcionalidade de arrastar (drag)
+            carouselTrack.addEventListener('mousedown', dragStart);
+            carouselTrack.addEventListener('touchstart', dragStart, { passive: true });
+            
+            carouselTrack.addEventListener('mousemove', drag);
+            carouselTrack.addEventListener('touchmove', drag, { passive: true });
+            
+            carouselTrack.addEventListener('mouseup', dragEnd);
+            carouselTrack.addEventListener('touchend', dragEnd);
+            carouselTrack.addEventListener('mouseleave', dragEnd);
+            
+            function dragStart(e) {
+                if (e.type === 'touchstart') {
+                    startPos = e.touches[0].clientX;
+                } else {
+                    startPos = e.clientX;
+                    e.preventDefault();
+                }
+                
+                isDragging = true;
+                carouselTrack.style.transition = 'none';
+            }
+            
+            function drag(e) {
+                if (!isDragging) return;
+                
+                let currentPos = 0;
+                if (e.type === 'touchmove') {
+                    currentPos = e.touches[0].clientX;
+                } else {
+                    currentPos = e.clientX;
+                }
+                
+                const diff = currentPos - startPos;
+                currentTranslate = prevTranslate + diff;
+                
+                // Aplicar transformação em tempo real
+                carouselTrack.style.transform = `translateX(${currentTranslate}px)`;
+            }
+            
+            function dragEnd() {
+                if (!isDragging) return;
+                
+                isDragging = false;
+                
+                // Calcular o card mais próximo do centro
+                const movedBy = currentTranslate - prevTranslate;
+                
+                // Se o movimento foi significativo, mudar para o card mais próximo
+                if (Math.abs(movedBy) > cardWidth / 3) {
+                    if (movedBy > 0 && currentIndex > 0) {
+                        currentIndex--;
+                    } else if (movedBy < 0 && currentIndex < planCards.length - 1) {
+                        currentIndex++;
+                    }
+                }
+                
+                // Atualizar a posição anterior
+                prevTranslate = -currentIndex * cardWidth;
+                
+                // Aplicar efeito de snap para o card mais próximo
+                updateCarousel();
+                updateDots();
+                
+                // Restaurar transição
+                carouselTrack.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            }
+            
+            // Navegação por teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                        updateCarousel();
+                        updateDots();
+                    }
+                } else if (e.key === 'ArrowRight') {
+                    if (currentIndex < planCards.length - 1) {
+                        currentIndex++;
+                        updateCarousel();
+                        updateDots();
+                    }
+                }
+            });
+            
+            // Recalcular dimensões na redimensionamento da janela
+            window.addEventListener('resize', function() {
+                cardWidth = planCards[0].offsetWidth + 30;
+                updateCarousel();
+            });
+            
+            // Inicializar carrossel
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>
